@@ -1,442 +1,460 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <!-- Meta tags for social media banners, these should be filled in appropriatly as they are your "business card" -->
-  <!-- Replace the content tag with appropriate information -->
-  <meta name="description" content="DESCRIPTION META TAG">
-  <meta property="og:title" content="SOCIAL MEDIA TITLE TAG"/>
-  <meta property="og:description" content="SOCIAL MEDIA DESCRIPTION TAG TAG"/>
-  <meta property="og:url" content="URL OF THE WEBSITE"/>
-  <!-- Path to banner image, should be in the path listed below. Optimal dimenssions are 1200X630-->
-  <meta property="og:image" content="static/image/your_banner_image.png" />
-  <meta property="og:image:width" content="1200"/>
-  <meta property="og:image:height" content="630"/>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSFFD: Open Set Face Forgery Detection via Dual-Level Evidence Collection</title>
+    <meta name="description" content="Open Set Face Forgery Detection via Dual-Level Evidence Collection (DLED).">
+    <meta name="keywords" content="face forgery detection, deepfake, open-set recognition, evidential learning, uncertainty">
+    <meta property="og:title" content="OSFFD: Open Set Face Forgery Detection via Dual-Level Evidence Collection"/>
+    <meta property="og:description" content="DLED: Dual-Level Evidential face forgery Detection — surpasses baselines by 20% on novel fake categories."/>
+    <meta property="og:image" content="static/images/webpage.gif"/>
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/x-icon" href="static/images/icon.jpg">
 
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #ffffff;
+        }
+        .custom-scrollbar::-webkit-scrollbar { height: 8px; width: 8px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 
-  <meta name="twitter:title" content="TWITTER BANNER TITLE META TAG">
-  <meta name="twitter:description" content="TWITTER BANNER DESCRIPTION META TAG">
-  <!-- Path to banner image, should be in the path listed below. Optimal dimenssions are 1200X600-->
-  <meta name="twitter:image" content="static/images/your_twitter_banner_image.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <!-- Keywords for your paper to be indexed by-->
-  <meta name="keywords" content="KEYWORDS SHOULD BE PLACED HERE">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+        .tab-content { display: none; }
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
 
+        .result-table th, .result-table td {
+            padding: 0.5rem 0.75rem;
+        }
 
-  <title>Academic Project Page</title>
-  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
-  rel="stylesheet">
-
-  <link rel="stylesheet" href="static/css/bulma.min.css">
-  <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
-  <link rel="stylesheet" href="static/css/bulma-slider.min.css">
-  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
-  <link rel="stylesheet"
-  href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  <link rel="stylesheet" href="static/css/index.css">
-
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
-  <script defer src="static/js/fontawesome.all.min.js"></script>
-  <script src="static/js/bulma-carousel.min.js"></script>
-  <script src="static/js/bulma-slider.min.js"></script>
-  <script src="static/js/index.js"></script>
+        img { background-color: #f3f4f6; }
+    </style>
 </head>
-<body>
+<body class="text-gray-800 antialiased">
 
+    <header class="bg-white pt-20 pb-12 px-4 text-center">
+        <div class="max-w-5xl mx-auto">
+            <h1 class="text-4xl md:text-5xl font-bold mb-6 text-gray-900 leading-tight">
+                Open Set Face Forgery Detection via Dual-Level Evidence Collection
+            </h1>
 
-  <section class="hero">
-    <div class="hero-body">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered">
-          <div class="column has-text-centered">
-            <h1 class="title is-1 publication-title">Open Set Face Forgery Detection via Dual-Level Evidence Collection</h1>
-            <div class="is-size-5 publication-authors">
-              <!-- Paper authors -->
-              <span class="msu">
-                <a href="https://zhyczy.github.io/" target="_blank">Zhongyi Cai</a><sup>1</sup>,</span>
-              <span class="rit">
-                <a href="https://github.com/Hachimocho" target="_blank">Bryce Gernon </a><sup>2</sup>,</span>
-              <span class="msu">
-                <a href="https://cogito2012.github.io/homepage/" target="_blank">Wentao Bao</a><sup>1</sup>,</span>
-              <span class="msu">
-                <a href="https://jackyfl.github.io/" target="_blank">Yifan Li</a><sup>1</sup>, </span>
-              <span class="rit">
-                <a href="https://sites.google.com/site/matthewkwright/" target="_blank">Matthew Wright</a><sup>2</sup>, </span>
-              <span class="msu">
-                <a href="https://www.egr.msu.edu/~yukong/" target="_blank">Yu Kong</a><sup>1</sup>, </span>
-              </div>
+            <p class="text-xl md:text-2xl mb-8 text-blue-700" style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: 900; letter-spacing: -0.01em;">
+                IEEE International Conference on Automatic Face and Gesture Recognition, 2026
+            </p>
 
-                  <div class="is-size-5 publication-authors">
-                    <!-- <span class="author-block">Institution Name<br>Conferance name and year</span> -->
-                    <span class="author-block">
-                      <sup>1</sup>Michigan State University<br>
-                      <sup>2</sup>Rochester Institute of Technology<br>
-                    </span>
-                   <!--  <span class="msu">Michigan State University<br>Conferance name and year</span>
-                    <span class="rit">Rochester Institute of Technology<br>Conferance name and year</span> -->
-                    <!-- <span class="eql-cntrb"><small><br><sup>*</sup>Indicates Equal Contribution</small></span> -->
-                  </div>
-
-                  <div class="column has-text-centered">
-                    <div class="publication-links">
-                         <!-- Arxiv PDF link -->
-                      <span class="link-block">
-                        <a href="https://arxiv.org/pdf/2512.04331" target="_blank"
-                        class="external-link button is-normal is-rounded is-dark">
-                        <span class="icon">
-                          <i class="fas fa-file-pdf"></i>
-                        </span>
-                        <span>Paper</span>
-                      </a>
-                    </span>
-
-                    <!-- Supplementary PDF link -->
-                   <!--  <span class="link-block">
-                      <a href="static/pdfs/supplementary_material.pdf" target="_blank"
-                      class="external-link button is-normal is-rounded is-dark">
-                      <span class="icon">
-                        <i class="fas fa-file-pdf"></i>
-                      </span>
-                      <span>Supplementary</span>
-                    </a>
-                  </span> -->
-
-                  <!-- Github link -->
-                  <span class="link-block">
-                    <a href="https://github.com/zhyczy/DLED" target="_blank"
-                    class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon">
-                      <i class="fab fa-github"></i>
-                    </span>
-                    <span>Code</span>
-                  </a>
-                </span>
-
-                <!-- ArXiv abstract Link -->
-                <!-- <span class="link-block">
-                  <a href="https://arxiv.org/abs/<ARXIV PAPER ID>" target="_blank"
-                  class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                    <i class="ai ai-arxiv"></i>
-                  </span>
-                  <span>arXiv</span> -->
-                </a>
-              </span>
+            <div class="flex flex-wrap justify-center gap-x-2 md:gap-x-2.5 gap-y-2 text-base font-medium text-gray-700 mb-6">
+                <span><a href="https://zhyczy.github.io/" target="_blank" class="hover:text-blue-700 hover:underline">Zhongyi Cai</a><sup>1</sup></span>
+                <span><a href="https://github.com/Hachimocho" target="_blank" class="hover:text-blue-700 hover:underline">Bryce Gernon</a><sup>2</sup></span>
+                <span><a href="https://cogito2012.github.io/homepage/" target="_blank" class="hover:text-blue-700 hover:underline">Wentao Bao</a><sup>1</sup></span>
+                <span><a href="https://jackyfl.github.io/" target="_blank" class="hover:text-blue-700 hover:underline">Yifan Li</a><sup>1</sup></span>
+                <span><a href="https://sites.google.com/site/matthewkwright/" target="_blank" class="hover:text-blue-700 hover:underline">Matthew Wright</a><sup>2</sup></span>
+                <span><a href="https://www.egr.msu.edu/~yukong/" target="_blank" class="hover:text-blue-700 hover:underline">Yu Kong</a><sup>1</sup></span>
             </div>
-          </div>
+
+            <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-base text-gray-600 mb-10">
+                <p><sup>1</sup> Michigan State University</p>
+                <p><sup>2</sup> Rochester Institute of Technology</p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-3 md:gap-5">
+                <a href="https://arxiv.org/pdf/2512.04331" target="_blank" class="bg-gray-800 text-white px-7 py-2.5 rounded-full font-medium shadow-md hover:bg-gray-700 hover:shadow-lg transition">Paper</a>
+                <a href="https://arxiv.org/abs/2512.04331" target="_blank" class="bg-gray-100 border border-gray-300 text-gray-800 px-7 py-2.5 rounded-full font-medium shadow-sm hover:bg-gray-200 transition">arXiv</a>
+                <a href="https://github.com/zhyczy/DLED" target="_blank" class="bg-gray-100 border border-gray-300 text-gray-800 px-7 py-2.5 rounded-full font-medium shadow-sm hover:bg-gray-200 transition">Code</a>
+            </div>
         </div>
-      </div>
-    </div>
-  </div>
-</section>
+    </header>
 
-
-<!-- Teaser video-->
-<section class="hero teaser">
-  <div class="container is-max-desktop">
-    <div class="hero-body">
-      <!-- <video poster="" id="tree" autoplay controls muted loop height="100%"> -->
-        <!-- Your video here -->
-       <!--  <source src="static/videos/pipeline.mp4"
-        type="video/mp4">
-      </video> -->
-      <img src="static/images/webpage.gif">
-    </div>
-  </div>
-</section>
-<!-- End teaser video -->
-
-<!-- Paper abstract -->
-<section class="hero teaser">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-        <h2 class="title is-3">Abstract</h2>
-        <div class="content has-text-justified">
-          <p>
-            The surge in face forgeries has increasingly undermined confidence in the authenticity of online content. As generation algorithms rapidly evolve, new fake categories will constantly emerge, severely challenging existing face forgery detection methods. Although face forgery detection has recently improved, current techniques remain largely confined to binary Real-vs-Fake classification or the recognition of known fake categories. Moreover, they fail to identify the emergence of entirely new forgery methods. 
-          </p>
-          <p>
-             In this work, we study the Open Set Face Forgery Detection (OSFFD) problem, which requires the detection model to identify novel fake categories. To enhance its real-world applicability, we reformulate the OSFFD problem and address it through uncertainty estimation. Specifically, we propose the Dual-Level Evidential face forgery Detection (DLED) approach, which estimates prediction uncertainty by extracting and integrating category-specific evidence on the spatial and frequency levels. 
-          </p>
-          <p>
-            Comprehensive experiments across diverse settings demonstrate that our proposed DLED approach achieves state-of-the-art performance. Notably, it surpasses various existing baseline models by a 20% margin on average when identifying forgeries from novel fake categories. Concurrently, our DLED method yields competitive performance on the standard binary Real-versus-Fake face forgery detection task.
-          </p>
+    <main>
+        <!-- ============ TEASER ============ -->
+        <div class="bg-white pb-16">
+            <section id="teaser" class="max-w-5xl mx-auto px-4 text-center">
+                <div class="bg-gray-100 rounded-xl overflow-hidden shadow-sm border border-gray-200">
+                    <img src="static/images/webpage.gif" alt="OSFFD teaser" class="block w-full h-auto rounded-xl"
+                         onerror="this.onerror=null;this.style.minHeight='320px';this.alt='[ teaser missing: static/images/webpage.gif ]';"/>
+                </div>
+                <p class="mt-5 text-gray-600 text-left leading-relaxed max-w-4xl mx-auto px-4">
+                    <strong>DLED</strong> estimates prediction uncertainty by collecting category-specific evidence at both the <strong>spatial</strong> and <strong>frequency</strong> levels, enabling reliable detection of forgeries from <strong>previously unseen</strong> fake categories &mdash; with a 20%+ margin over strong baselines.
+                </p>
+            </section>
         </div>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- End paper abstract -->
 
-<!-- Setup -->
-<!-- <section class="section hero is-white">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-        <h2 class="title is-3">Open Set DeepFake Detection (OSDFD) Setup</h2>
-        <div class="content has-text-justified">
-        <p>
-          P
-          OSDFD presents two critical challenges: (1) ensuring reliable detection on unseen deepfake categories (without assuming the availability of training data from those categories), while (2) achieving robust real-vs-fake deepfake detection.
-        </p>
-      </div>
-        <figure>
-          <img src="static/images/category.jpg">
-          <figcaption>
-      <h2 class="subtitle has-text-centered" style='font-size:30px;'>
-        Illustration for Fake Categories in OSDFD
-      </h2>
-      <p style='font-size:16px;'>
-
-      </p>
-    </figcaption>
-    </figure>
-
-      <figure>
-      <img src="static/images/forgery.jpg">
-      <figcaption>
-      <h2 class="subtitle has-text-centered" style='font-size:30px;'>
-        Illustration for Forgeries within Seen Fake Categories
-      </h2>
-      <p style='font-size:16px;'>
-        
-      </p>
-    </figcaption>
-    </figure>
+        <!-- ============ ABSTRACT ============ -->
+        <div class="bg-gray-50 py-16 border-y border-gray-100">
+            <section id="abstract" class="max-w-5xl mx-auto px-4">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold inline-block border-b-2 border-gray-800 pb-2">Abstract</h2>
+                </div>
+                <div class="text-gray-700 leading-relaxed text-left text-lg max-w-4xl mx-auto px-4 space-y-4">
+                    <p>
+                        The surge in face forgeries has increasingly undermined confidence in the authenticity of online content. As generation algorithms rapidly evolve, new fake categories will constantly emerge, severely challenging existing face forgery detection methods. Although face forgery detection has recently improved, current techniques remain largely confined to binary Real-vs-Fake classification or the recognition of known fake categories. Moreover, they fail to identify the emergence of entirely new forgery methods.
+                    </p>
+                    <p>
+                        In this work, we study the <strong>Open Set Face Forgery Detection (OSFFD)</strong> problem, which requires the detection model to identify novel fake categories. To enhance its real-world applicability, we reformulate the OSFFD problem and address it through uncertainty estimation. Specifically, we propose the <strong>Dual-Level Evidential face forgery Detection (DLED)</strong> approach, which estimates prediction uncertainty by extracting and integrating category-specific evidence on the spatial and frequency levels.
+                    </p>
+                    <p>
+                        Comprehensive experiments across diverse settings demonstrate that our proposed DLED approach achieves <strong>state-of-the-art performance</strong>. Notably, it surpasses various existing baseline models by a <strong>20% margin</strong> on average when identifying forgeries from novel fake categories. Concurrently, our DLED method yields competitive performance on the standard binary Real-versus-Fake face forgery detection task.
+                    </p>
+                </div>
+            </section>
         </div>
-      </div>
-    </div>
-  </div>
-</section> -->
-<!-- End Setup -->
 
-<!-- <section class="section hero is-white">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-        <h2 class="title is-3">Attention Visualization</h2>
+        <!-- ============ PROBLEM SETUP (Tabs) ============ -->
+        <div class="bg-white py-16">
+            <section id="setup" class="max-w-[90rem] mx-auto px-4 xl:px-8">
+                <div class="text-center mb-6 max-w-5xl mx-auto">
+                    <h2 class="text-3xl font-bold inline-block border-b-2 border-gray-800 pb-2">Open Set Face Forgery Detection &mdash; Setup</h2>
+                </div>
+                <p class="text-gray-700 mb-10 text-left text-lg leading-relaxed max-w-4xl mx-auto px-4">
+                    OSFFD presents two challenges: (1) reliable detection of <strong>unseen</strong> fake categories without access to their training data, and (2) robust real-vs-fake detection on known forgeries. We split fake data into <strong>seen</strong> and <strong>unseen</strong> categories during evaluation.
+                </p>
 
-        <figure>
-          <img src="static/images/visualization1.jpg" alt="Visualization 1">
-          <figcaption>
-      <h2 class="subtitle has-text-centered" style='font-size:30px;'>
-        Visualization of Evidence Distribution I
-      </h2>
-      <p style='font-size:16px;'>
-        
-      </p>
-    </figcaption>
-    </figure>
+                <div class="flex flex-wrap justify-center gap-3 mb-8">
+                    <button onclick="openTab(event, 'tab-categories')" class="tab-btn active bg-blue-600 text-white px-6 py-2.5 rounded-full font-medium text-sm shadow-md transition focus:outline-none">Fake Categories</button>
+                    <button onclick="openTab(event, 'tab-forgeries')" class="tab-btn bg-gray-100 border border-gray-200 text-gray-700 hover:bg-gray-200 px-6 py-2.5 rounded-full font-medium text-sm transition focus:outline-none">Forgeries within Seen Categories</button>
+                </div>
 
-      <figure>
-      <img src="static/images/visualization2.jpg" alt="Visualization 2">
-      <figcaption>
-      <h2 class="subtitle has-text-centered" style='font-size:30px;'>
-        Visualization of Evidence Distribution II
-      </h2>
-      <p style='font-size:16px;'>
-        
-      </p>
-    </figcaption>
-    </figure>
+                <div id="tab-categories" class="tab-content active">
+                    <div class="max-w-5xl mx-auto bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+                        <img src="static/images/category.jpg" alt="Fake category illustration" class="w-full h-auto"/>
+                        <p class="text-sm text-gray-600 px-6 py-4 border-t border-gray-100 leading-relaxed">
+                            Illustration of fake <strong>categories</strong> in the OSFFD benchmark. At test time, the model must detect samples drawn from categories never seen during training.
+                        </p>
+                    </div>
+                </div>
+
+                <div id="tab-forgeries" class="tab-content">
+                    <div class="max-w-5xl mx-auto bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+                        <img src="static/images/forgery.jpg" alt="Forgeries within seen categories" class="w-full h-auto"/>
+                        <p class="text-sm text-gray-600 px-6 py-4 border-t border-gray-100 leading-relaxed">
+                            Examples of diverse forgeries within <strong>seen</strong> fake categories. Even within a category, generation algorithms differ substantially in their visual artifacts.
+                        </p>
+                    </div>
+                </div>
+            </section>
         </div>
-      </div>
-    </div>
-  </div>
-</section> -->
 
-<section class="section hero is-white">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-        <h2 class="title is-3">Attention Visualization</h2>
+        <!-- ============ METHOD / PIPELINE ============ -->
+        <div class="bg-gray-50 py-16 border-y border-gray-100">
+            <section id="method" class="max-w-5xl mx-auto px-4">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold inline-block border-b-2 border-gray-800 pb-2">Method &mdash; Dual-Level Evidential Detection (DLED)</h2>
+                </div>
+                <p class="text-gray-700 mb-8 text-left text-lg leading-relaxed max-w-4xl mx-auto px-4">
+                    DLED extracts category-specific evidence at two complementary levels &mdash; <strong>spatial</strong> (texture, boundary, semantic cues) and <strong>frequency</strong> (high-pass artifacts left by generative pipelines) &mdash; and integrates them into a single evidential posterior that yields well-calibrated uncertainty for open-set rejection.
+                </p>
+                <div class="bg-white rounded-xl overflow-hidden shadow-md border border-gray-200 py-10 px-6">
+                    <img src="static/images/framework.png" alt="DLED framework" class="block w-full h-auto object-contain rounded-md mx-auto"/>
+                </div>
 
-        <figure>
-          <img src="static/images/visualization1.jpg" alt="Visualization 1">
-          <figcaption>
-      <h2 class="subtitle has-text-centered">
-        <!-- Visualization of Evidence Distribution I -->
-      </h2>
-      <p style='font-size:16px;'>
-        
-      </p>
-    </figcaption>
-    </figure>
-
-      <figure>
-      <img src="static/images/visualization2.jpg" alt="Visualization 2">
-      <figcaption>
-      <h2 class="subtitle has-text-centered">
-        <!-- Visualization of Evidence Distribution II -->
-      </h2>
-      <p style='font-size:16px;'>
-        
-      </p>
-    </figcaption>
-    </figure>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10 max-w-5xl mx-auto">
+                    <div class="bg-white rounded-xl border border-gray-200 p-5 shadow-sm">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">1. Spatial Evidence</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">A spatial branch produces per-category evidence over the RGB feature space, capturing texture-level forgery cues.</p>
+                    </div>
+                    <div class="bg-white rounded-xl border border-gray-200 p-5 shadow-sm">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">2. Frequency Evidence</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">A frequency-domain branch exposes high-frequency artifacts of generative pipelines that are often invisible in pixel space.</p>
+                    </div>
+                    <div class="bg-white rounded-xl border border-gray-200 p-5 shadow-sm">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">3. Evidence Integration</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">A Dirichlet-based fusion combines both evidence streams, providing a calibrated uncertainty score for open-set rejection.</p>
+                    </div>
+                </div>
+            </section>
         </div>
-      </div>
-    </div>
-  </div>
-</section>
 
-
-<!-- Image carousel -->
-<!-- <section class="hero is-small">
-  <div class="hero-body">
-    <div class="container">
-      <div id="results-carousel" class="carousel results-carousel">
-       <div class="item"> -->
-
-        <!-- Your image here -->
-        <!-- <img src="static/images/carousel1.jpg" alt="MY ALT TEXT"/>
-        <h2 class="subtitle has-text-centered">
-          First image description.
-        </h2>
-      </div>
-      <div class="item"> -->
-
-        <!-- Your image here -->
-        <!-- <img src="static/images/carousel2.jpg" alt="MY ALT TEXT"/>
-        <h2 class="subtitle has-text-centered">
-          Second image description.
-        </h2>
-      </div>
-      <div class="item"> -->
-
-        <!-- Your image here -->
-        <!-- <img src="static/images/carousel3.jpg" alt="MY ALT TEXT"/>
-        <h2 class="subtitle has-text-centered">
-         Third image description.
-       </h2>
-     </div>
-     <div class="item"> -->
-
-      <!-- Your image here -->
-   <!--    <img src="static/images/carousel4.jpg" alt="MY ALT TEXT"/>
-      <h2 class="subtitle has-text-centered">
-        Fourth image description.
-      </h2>
-    </div>
-  </div>
-</div>
-</div>
-</section> -->
-<!-- End image carousel -->
-
-
-
-
-<!-- Youtube video -->
-<!-- <section class="hero is-small is-light">
-  <div class="hero-body">
-    <div class="container"> -->
-      <!-- Paper video. -->
-      <!-- <h2 class="title is-3">Video Presentation</h2>
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-four-fifths">
-          
-          <div class="publication-video"> -->
-            <!-- Youtube embed code here -->
-          <!--   <iframe src="https://www.youtube.com/embed/JkaxUblCGz0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-          </div>
+        <!-- ============ ATTENTION VISUALIZATION ============ -->
+        <div class="bg-white py-16 border-b border-gray-100">
+            <section id="attention" class="max-w-5xl mx-auto px-4">
+                <div class="text-center mb-6">
+                    <h2 class="text-3xl font-bold inline-block border-b-2 border-gray-800 pb-2">Attention Visualization</h2>
+                </div>
+                <p class="text-gray-700 mb-10 text-left text-lg leading-relaxed max-w-4xl mx-auto px-4">
+                    Attention maps from DLED on the novel fake categories <strong>FS</strong> (a) and <strong>FE</strong> (b). DLED attends to category-specific semantic cues: for <strong>FS</strong> it highlights edge regions indicative of face transplantation, while for <strong>FE</strong> it focuses on manipulated areas such as sunglasses, hairbands, and hair.
+                </p>
+                <div class="max-w-5xl mx-auto bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+                    <img src="static/images/atten_map.png" alt="Attention map" class="block w-full h-auto"/>
+                </div>
+            </section>
         </div>
-      </div>
-    </div>
-  </div>
-</section> -->
-<!-- End youtube video -->
 
+        <!-- ============ EVIDENCE VISUALIZATION (Tabs) ============ -->
+        <div class="bg-gray-50 py-16 border-y border-gray-100">
+            <section id="evidence" class="max-w-[90rem] mx-auto px-4 xl:px-8">
+                <div class="text-center mb-6 max-w-5xl mx-auto">
+                    <h2 class="text-3xl font-bold inline-block border-b-2 border-gray-800 pb-2">Evidence Visualization</h2>
+                </div>
+                <p class="text-gray-700 mb-10 text-left text-lg leading-relaxed max-w-4xl mx-auto px-4">
+                    Distribution of category-specific evidence produced by DLED. We compare evidence collected under two settings: the challenging <strong>open-set face forgery detection</strong> task with novel fake categories, and the standard <strong>binary real-vs-fake</strong> detection task.
+                </p>
 
-<!-- Video carousel -->
+                <div class="flex flex-wrap justify-center gap-3 mb-8">
+                    <button onclick="openTab(event, 'evid-osffd')" class="tab-btn active bg-blue-600 text-white px-6 py-2.5 rounded-full font-medium text-sm shadow-md transition focus:outline-none">Open-Set Detection</button>
+                    <button onclick="openTab(event, 'evid-bvf')" class="tab-btn bg-gray-100 border border-gray-200 text-gray-700 hover:bg-gray-200 px-6 py-2.5 rounded-full font-medium text-sm transition focus:outline-none">Binary Real-vs-Fake</button>
+                </div>
 
-<!-- <section class="hero is-small">
-  <div class="hero-body">
-    <div class="container">
-      <h2 class="title is-3">Another Carousel</h2>
-      <div id="results-carousel" class="carousel results-carousel">
-        <div class="item item-video1">
-          <video poster="" id="video1" autoplay controls muted loop height="100%"> -->
+                <div id="evid-osffd" class="tab-content active">
+                    <div class="max-w-6xl mx-auto bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+                        <div class="flex flex-col md:flex-row">
+                            <div class="md:w-2/3 bg-gray-50 flex items-center justify-center p-4">
+                                <img src="static/images/visualization_edl_osffd.png" alt="Evidence visualization on open-set face forgery detection" class="block max-w-full h-auto"/>
+                            </div>
+                            <div class="md:w-1/3 p-6 border-t md:border-t-0 md:border-l border-gray-100 flex items-center">
+                                <p class="text-sm text-gray-700 leading-relaxed">
+                                    Evidence for the <strong>seen</strong> fake categories FR and EFS is condensed in their corresponding corners with low uncertainty, while evidence for the <strong>novel</strong> fake categories FS and FE is sparse and exhibits higher uncertainty.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
-            <!-- Your video file here -->
-         <!--    <source src="static/videos/carousel1.mp4"
-            type="video/mp4">
-          </video>
+                <div id="evid-bvf" class="tab-content">
+                    <div class="max-w-6xl mx-auto bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+                        <div class="flex flex-col md:flex-row">
+                            <div class="md:w-2/3 bg-gray-50 flex items-center justify-center p-4">
+                                <img src="static/images/visualization_edl_bvf.png" alt="Evidence visualization on binary real-vs-fake" class="block max-w-full h-auto"/>
+                            </div>
+                            <div class="md:w-1/3 p-6 border-t md:border-t-0 md:border-l border-gray-100 flex items-center">
+                                <p class="text-sm text-gray-700 leading-relaxed">
+                                    Evidence distribution of <strong>novel</strong> real and fake faces, with the corresponding DLED predictions. The model assigns <strong>high confidence</strong> to novel real faces, while novel fake faces yield <strong>low confidence and high uncertainty</strong>.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
         </div>
-        <div class="item item-video2">
-          <video poster="" id="video2" autoplay controls muted loop height="100%">
- -->            <!-- Your video file here -->
-            <!-- <source src="static/videos/carousel2.mp4"
-            type="video/mp4">
-          </video>
+
+        <!-- ============ RESULTS TABLE ============ -->
+        <div class="bg-white py-16 border-b border-gray-100">
+            <section id="results" class="max-w-[90rem] mx-auto px-4 xl:px-8">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl font-bold inline-block border-b-2 border-gray-800 pb-2">Quantitative Results</h2>
+                </div>
+
+                <div class="mb-14">
+                    <div class="text-center mb-4">
+                        <h3 class="text-xl font-semibold inline-block border-b border-gray-300 pb-1 text-gray-800">Open Set Detection on Novel Fake Categories</h3>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-5 max-w-5xl mx-auto px-4 leading-relaxed text-left">
+                        Comparisons against diverse baseline methods on the OSFFD problem. For <strong>FS</strong>, <strong>FR</strong>, and <strong>EFS</strong>, each fake category is held out as the unseen one while the remaining two serve as seen categories. For <strong>FE&nbsp;&amp;&nbsp;SM</strong>, we use FS, FR, and EFS as seen categories and let FE and SM be the unseen categories. The best results are in <strong>bold</strong>.
+                    </p>
+                    <div class="relative overflow-x-auto custom-scrollbar shadow-md sm:rounded-lg border border-gray-200 max-w-6xl mx-auto">
+                        <table class="w-full text-sm text-center text-gray-600 whitespace-nowrap result-table">
+                            <thead class="text-xs text-gray-700 bg-gray-50 border-b border-gray-200">
+                                <tr>
+                                    <th rowspan="2" class="border-r border-gray-200 text-left font-bold bg-gray-100">Method</th>
+                                    <th colspan="2" class="border-r border-gray-200 text-center font-bold bg-gray-100 border-b border-gray-200">FS</th>
+                                    <th colspan="2" class="border-r border-gray-200 text-center font-bold bg-gray-100 border-b border-gray-200">FR</th>
+                                    <th colspan="2" class="border-r border-gray-200 text-center font-bold bg-gray-100 border-b border-gray-200">EFS</th>
+                                    <th colspan="2" class="border-r border-gray-200 text-center font-bold bg-gray-100 border-b border-gray-200">FE &amp; SM</th>
+                                    <th colspan="2" class="text-center font-bold bg-gray-100 border-b border-gray-200">Avg</th>
+                                </tr>
+                                <tr>
+                                    <th class="font-normal text-gray-500">Acc&nbsp;↑</th>
+                                    <th class="border-r border-gray-200 font-normal text-gray-500">DR&nbsp;↑</th>
+                                    <th class="font-normal text-gray-500">Acc&nbsp;↑</th>
+                                    <th class="border-r border-gray-200 font-normal text-gray-500">DR&nbsp;↑</th>
+                                    <th class="font-normal text-gray-500">Acc&nbsp;↑</th>
+                                    <th class="border-r border-gray-200 font-normal text-gray-500">DR&nbsp;↑</th>
+                                    <th class="font-normal text-gray-500">Acc&nbsp;↑</th>
+                                    <th class="border-r border-gray-200 font-normal text-gray-500">DR&nbsp;↑</th>
+                                    <th class="font-normal text-gray-500">Acc&nbsp;↑</th>
+                                    <th class="font-normal text-gray-500">DR&nbsp;↑</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="bg-gray-50 border-b border-gray-200">
+                                    <td colspan="11" class="text-left text-xs italic font-semibold text-gray-600">Two-stage</td>
+                                </tr>
+                                <tr class="bg-white border-b hover:bg-gray-50 transition">
+                                    <td class="text-left border-r border-gray-200 text-gray-900">OC-FakeDect</td>
+                                    <td>58.16</td><td class="border-r border-gray-200">14.68</td>
+                                    <td>60.69</td><td class="border-r border-gray-200">11.43</td>
+                                    <td>56.14</td><td class="border-r border-gray-200">9.01</td>
+                                    <td>56.74</td><td class="border-r border-gray-200">11.67</td>
+                                    <td>57.93</td><td>11.70</td>
+                                </tr>
+                                <tr class="bg-white border-b hover:bg-gray-50 transition">
+                                    <td class="text-left border-r border-gray-200 text-gray-900">SBI</td>
+                                    <td>65.15</td><td class="border-r border-gray-200">1.07</td>
+                                    <td>64.19</td><td class="border-r border-gray-200">3.00</td>
+                                    <td>61.24</td><td class="border-r border-gray-200">0.91</td>
+                                    <td>62.27</td><td class="border-r border-gray-200">0.66</td>
+                                    <td>63.21</td><td>1.41</td>
+                                </tr>
+
+                                <tr class="bg-gray-50 border-b border-gray-200">
+                                    <td colspan="11" class="text-left text-xs italic font-semibold text-gray-600">CNN-based + OSR</td>
+                                </tr>
+                                <tr class="bg-white border-b hover:bg-gray-50 transition">
+                                    <td class="text-left border-r border-gray-200 text-gray-900">Xception</td>
+                                    <td>64.60</td><td class="border-r border-gray-200">23.90</td>
+                                    <td>53.51</td><td class="border-r border-gray-200">29.06</td>
+                                    <td>57.62</td><td class="border-r border-gray-200">22.70</td>
+                                    <td>55.28</td><td class="border-r border-gray-200">29.04</td>
+                                    <td>57.75</td><td>26.17</td>
+                                </tr>
+                                <tr class="bg-white border-b hover:bg-gray-50 transition">
+                                    <td class="text-left border-r border-gray-200 text-gray-900">SPSL</td>
+                                    <td>65.07</td><td class="border-r border-gray-200">16.71</td>
+                                    <td>54.10</td><td class="border-r border-gray-200">18.93</td>
+                                    <td>59.67</td><td class="border-r border-gray-200">18.12</td>
+                                    <td>60.02</td><td class="border-r border-gray-200">25.98</td>
+                                    <td>59.71</td><td>19.93</td>
+                                </tr>
+                                <tr class="bg-white border-b hover:bg-gray-50 transition">
+                                    <td class="text-left border-r border-gray-200 text-gray-900">SIA</td>
+                                    <td>62.09</td><td class="border-r border-gray-200">13.59</td>
+                                    <td>54.62</td><td class="border-r border-gray-200">13.36</td>
+                                    <td>56.85</td><td class="border-r border-gray-200">10.99</td>
+                                    <td>56.29</td><td class="border-r border-gray-200">22.53</td>
+                                    <td>57.46</td><td>15.12</td>
+                                </tr>
+                                <tr class="bg-white border-b hover:bg-gray-50 transition">
+                                    <td class="text-left border-r border-gray-200 text-gray-900">UCF</td>
+                                    <td>65.08</td><td class="border-r border-gray-200">0.30</td>
+                                    <td>50.98</td><td class="border-r border-gray-200">0.20</td>
+                                    <td>52.95</td><td class="border-r border-gray-200">1.28</td>
+                                    <td>52.69</td><td class="border-r border-gray-200">1.80</td>
+                                    <td>55.42</td><td>0.89</td>
+                                </tr>
+                                <tr class="bg-white border-b hover:bg-gray-50 transition">
+                                    <td class="text-left border-r border-gray-200 text-gray-900">NPR</td>
+                                    <td class="font-bold">75.37</td><td class="border-r border-gray-200">17.37</td>
+                                    <td>64.63</td><td class="border-r border-gray-200">6.75</td>
+                                    <td>70.43</td><td class="border-r border-gray-200">4.36</td>
+                                    <td>71.45</td><td class="border-r border-gray-200">29.20</td>
+                                    <td>70.47</td><td>14.42</td>
+                                </tr>
+
+                                <tr class="bg-gray-50 border-b border-gray-200">
+                                    <td colspan="11" class="text-left text-xs italic font-semibold text-gray-600">CLIP-based + OSR</td>
+                                </tr>
+                                <tr class="bg-white border-b hover:bg-gray-50 transition">
+                                    <td class="text-left border-r border-gray-200 text-gray-900">CLIP Closed Set Finetuning</td>
+                                    <td>67.24</td><td class="border-r border-gray-200 text-gray-400">&ndash;</td>
+                                    <td>65.19</td><td class="border-r border-gray-200 text-gray-400">&ndash;</td>
+                                    <td>64.53</td><td class="border-r border-gray-200 text-gray-400">&ndash;</td>
+                                    <td>66.24</td><td class="border-r border-gray-200 text-gray-400">&ndash;</td>
+                                    <td>65.80</td><td class="text-gray-400">&ndash;</td>
+                                </tr>
+                                <tr class="bg-white border-b hover:bg-gray-50 transition">
+                                    <td class="text-left border-r border-gray-200 text-gray-900">CLIP Zero-Shot</td>
+                                    <td>52.30</td><td class="border-r border-gray-200">0.81</td>
+                                    <td>50.36</td><td class="border-r border-gray-200">0.26</td>
+                                    <td>46.01</td><td class="border-r border-gray-200">0.38</td>
+                                    <td>47.62</td><td class="border-r border-gray-200">0.25</td>
+                                    <td>49.07</td><td>0.43</td>
+                                </tr>
+                                <tr class="bg-white border-b hover:bg-gray-50 transition">
+                                    <td class="text-left border-r border-gray-200 text-gray-900">UnivFD</td>
+                                    <td>68.81</td><td class="border-r border-gray-200">3.88</td>
+                                    <td>64.00</td><td class="border-r border-gray-200">2.48</td>
+                                    <td>63.21</td><td class="border-r border-gray-200">0.73</td>
+                                    <td>66.34</td><td class="border-r border-gray-200">8.22</td>
+                                    <td>65.59</td><td>3.83</td>
+                                </tr>
+                                <tr class="bg-white border-b hover:bg-gray-50 transition">
+                                    <td class="text-left border-r border-gray-200 text-gray-900">CLIPing</td>
+                                    <td>66.44</td><td class="border-r border-gray-200">14.38</td>
+                                    <td>62.41</td><td class="border-r border-gray-200">6.09</td>
+                                    <td>61.29</td><td class="border-r border-gray-200">4.92</td>
+                                    <td>66.26</td><td class="border-r border-gray-200">19.27</td>
+                                    <td>64.10</td><td>11.16</td>
+                                </tr>
+                                <tr class="bg-white border-b hover:bg-gray-50 transition">
+                                    <td class="text-left border-r border-gray-200 text-gray-900">D<sup>3</sup></td>
+                                    <td>70.46</td><td class="border-r border-gray-200">8.14</td>
+                                    <td>64.71</td><td class="border-r border-gray-200">8.90</td>
+                                    <td>61.65</td><td class="border-r border-gray-200">1.17</td>
+                                    <td>66.33</td><td class="border-r border-gray-200">8.26</td>
+                                    <td>65.79</td><td>6.62</td>
+                                </tr>
+
+                                <tr class="bg-blue-50 border-b border-gray-200 hover:bg-blue-100 transition">
+                                    <td class="text-left border-r border-gray-200 text-gray-900 font-bold">Ours (DLED)</td>
+                                    <td>71.37</td><td class="border-r border-gray-200 font-bold">33.61</td>
+                                    <td class="font-bold">66.83</td><td class="border-r border-gray-200 font-bold">34.92</td>
+                                    <td class="font-bold">75.52</td><td class="border-r border-gray-200 font-bold">34.71</td>
+                                    <td class="font-bold">74.48</td><td class="border-r border-gray-200 font-bold">82.18</td>
+                                    <td class="font-bold">72.05</td><td class="font-bold">46.35</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
         </div>
-        <div class="item item-video3">
-          <video poster="" id="video3" autoplay controls muted loop height="100%">\ -->
-            <!-- Your video file here -->
-            <!-- <source src="static/videos/carousel3.mp4"
-            type="video/mp4">
-          </video>
+
+        <!-- ============ BIBTEX ============ -->
+        <div class="bg-gray-50 py-16 border-y border-gray-100">
+            <section id="citation" class="max-w-4xl mx-auto px-4">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold inline-block border-b-2 border-gray-800 pb-2">BibTeX</h2>
+                </div>
+                <div class="relative bg-[#1e1e1e] rounded-xl p-6 shadow-lg border border-gray-700">
+                    <button id="copyBtn" onclick="copyBibtex()" class="absolute top-5 right-5 bg-gray-600 hover:bg-gray-500 text-white px-5 py-2 rounded-md text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-gray-400 shadow">
+                        Copy
+                    </button>
+                    <pre class="overflow-x-auto custom-scrollbar pt-8 pb-2"><code id="bibtex-content" class="text-gray-300 text-sm md:text-base font-mono block leading-relaxed">@article{cai2025osffd,
+  title={Open Set Face Forgery Detection via Dual-Level Evidence Collection},
+  author={Cai, Zhongyi and Gernon, Bryce and Bao, Wentao and Li, Yifan and Wright, Matthew and Kong, Yu},
+  journal={arXiv preprint arXiv:2512.04331},
+  year={2025}
+}</code></pre>
+                </div>
+            </section>
         </div>
-      </div>
-    </div>
-  </div>
-</section> -->
-<!-- End video carousel -->
 
+        <footer class="bg-white border-t border-gray-100 py-8 text-center text-sm text-gray-500">
+            <p>Page template adapted from the <a href="https://microsoft.github.io/HiSpatial/" class="text-blue-600 hover:underline">HiSpatial</a> project page.</p>
+        </footer>
+    </main>
 
+<script>
+    function openTab(evt, tabId) {
+        // Only deactivate tab buttons / contents that belong to the same tab group as the clicked button.
+        const clickedBtn = evt.currentTarget;
+        const group = clickedBtn.parentElement;
+        const tabContainer = group.parentElement;
 
-<!-- Paper poster -->
-<!-- <section class="hero is-small is-light">
-  <div class="hero-body">
-    <div class="container">
-      <h2 class="title">Poster</h2>
+        group.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.classList.remove('active', 'bg-blue-600', 'text-white', 'shadow-md');
+            btn.classList.add('bg-gray-100', 'text-gray-700');
+        });
+        tabContainer.querySelectorAll(':scope > .tab-content').forEach(c => c.classList.remove('active'));
 
-      <iframe  src="static/pdfs/sample.pdf" width="100%" height="550">
-          </iframe>
-        
-      </div>
-    </div>
-  </section> -->
-<!--End paper poster -->
+        document.getElementById(tabId).classList.add('active');
+        clickedBtn.classList.remove('bg-gray-100', 'text-gray-700');
+        clickedBtn.classList.add('active', 'bg-blue-600', 'text-white', 'shadow-md');
+    }
 
-
-<!--BibTex citation -->
-<!--   <section class="section" id="BibTeX">
-    <div class="container is-max-desktop content">
-      <h2 class="title">BibTeX</h2>
-      <pre><code>BibTex Code Here</code></pre>
-    </div>
-</section> -->
-<!--End BibTex citation -->
-
-
-  <footer class="footer">
-  <div class="container">
-    <div class="columns is-centered">
-      <div class="column is-8">
-        <div class="content">
-
-          <p>
-            This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
-            You are free to borrow the source code of this website, we just ask that you link back to this page in the footer. <br> This website is licensed under a <a rel="license"  href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
-            Commons Attribution-ShareAlike 4.0 International License</a>.
-          </p>
-
-        </div>
-      </div>
-    </div>
-  </div>
-</footer>
-
-<!-- Statcounter tracking code -->
-  
-<!-- You can add a tracker to track page visits by creating an account at statcounter.com -->
-
-    <!-- End of Statcounter Code -->
-
-  </body>
-  </html>
+    function copyBibtex() {
+        const bibtexContent = document.getElementById('bibtex-content').innerText;
+        navigator.clipboard.writeText(bibtexContent).then(() => {
+            const btn = document.getElementById('copyBtn');
+            btn.innerText = 'Copied!';
+            btn.classList.add('bg-green-600', 'hover:bg-green-500');
+            btn.classList.remove('bg-gray-600', 'hover:bg-gray-500');
+            setTimeout(() => {
+                btn.innerText = 'Copy';
+                btn.classList.remove('bg-green-600', 'hover:bg-green-500');
+                btn.classList.add('bg-gray-600', 'hover:bg-gray-500');
+            }, 2000);
+        }).catch(err => { console.error('Failed to copy text: ', err); });
+    }
+</script>
+</body>
+</html>
